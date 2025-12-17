@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fair Launch Tokenomics - 10M Supply</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #10b981; /* Emerald for Fair Launch */
+            --secondary-color: #064e3b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .tagline {
+            display: inline-block;
+            background-color: #dcfce7;
+            color: #166534;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Highlights */
+        .highlight-box {
+            background: #f0fdf4;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            display: block;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge-vesting { background-color: #dbeafe; color: #1e40af; }
+        .badge-locked { background-color: #fee2e2; color: #991b1b; }
+        .badge-live { background-color: #dcfce7; color: #166534; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            padding-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="tagline">FAIR LAUNCH MODEL</div>
+        <h1>Tokenomics Overview</h1>
+        <div class="subtitle">10M Supply • No VC Allocation • 100% Public Unlock</div>
+    </header>
+
+    <div class="card">
+        <div class="grid-2">
+            <div>
+                <span class="metric-label">Total Supply</span>
+                <span class="metric-value">10,000,000 Tokens</span>
+            </div>
+            <div>
+                <span class="metric-label">Initial Circulating Supply (TGE)</span>
+                <span class="metric-value">2,050,000 (20.5%)</span>
+            </div>
+            <div>
+                <span class="metric-label">Launch Type</span>
+                <span class="metric-value">Fair Launch (No VCs)</span>
+            </div>
+            <div>
+                <span class="metric-label">Public Vesting</span>
+                <span class="metric-value">0% (Fully Unlocked)</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Allocation Distribution</h2>
+        <div class="grid-2">
+            <div>
+                <canvas id="tokenChart"></canvas>
+            </div>
+            <div>
+                <p>This model prioritizes the community. With no private investors or VCs, the Public Sale participants have full access to their tokens immediately, eliminating the risk of early insider dumping.</p>
+                <div class="highlight-box">
+                    <strong>Community First:</strong> 35% of the supply is reserved strictly for staking and ecosystem rewards, ensuring long-term incentives for holders.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Detailed Allocation & Schedule</h2>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>%</th>
+                        <th>Token Count</th>
+                        <th>Vesting Schedule</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Community & Ecosystem</strong></td>
+                        <td>35%</td>
+                        <td>3,500,000</td>
+                        <td><span class="badge badge-vesting">5-Year Linear</span> Starts 3 months post-TGE</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Treasury / Reserve</strong></td>
+                        <td>20%</td>
+                        <td>2,000,000</td>
+                        <td><span class="badge badge-locked">DAO Governed</span> Locked until voted</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Public Sale</strong></td>
+                        <td>15%</td>
+                        <td>1,500,000</td>
+                        <td><span class="badge badge-live">100% Unlocked</span> No Vesting</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Team & Advisors</strong></td>
+                        <td>15%</td>
+                        <td>1,500,000</td>
+                        <td><span class="badge badge-vesting">1-Year Cliff</span> 4 Years total vesting</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Marketing & Partnerships</strong></td>
+                        <td>10%</td>
+                        <td>1,000,000</td>
+                        <td><span class="badge badge-vesting">2-Year Linear</span> 5% Unlock at TGE</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Liquidity (MM)</strong></td>
+                        <td>5%</td>
+                        <td>500,000</td>
+                        <td><span class="badge badge-live">100% Unlocked</span> For DEX/CEX pairing</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🚀 TGE Unlock Summary (Day 1)</h2>
+        <p>A high initial float ensures wide distribution and fair price discovery.</p>
+        <ul>
+            <li><strong>Public Sale:</strong> 1,500,000 (100% of pool)</li>
+            <li><strong>Liquidity:</strong> 500,000 (100% of pool)</li>
+            <li><strong>Marketing:</strong> 50,000 (5% of pool)</li>
+        </ul>
+        <div class="highlight-box" style="margin-top: 15px; border-color: #10b981;">
+            <strong>Total Day 1 Circulating Supply:</strong> 2,050,000 Tokens (20.5%)
+        </div>
+    </div>
+
+    <footer>
+        <p>Fair Launch Strategy • 10M Token Model</p>
+    </footer>
+</div>
+
+<script>
+    const ctx = document.getElementById('tokenChart').getContext('2d');
+    const tokenChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: [
+                'Community & Ecosystem', 
+                'Treasury / Reserve', 
+                'Public Sale (Unlocked)', 
+                'Team & Advisors', 
+                'Marketing', 
+                'Liquidity'
+            ],
+            datasets: [{
+                label: 'Token Allocation',
+                data: [35, 20, 15, 15, 10, 5],
+                backgroundColor: [
+                    '#3b82f6', // Community (Blue)
+                    '#64748b', // Treasury (Slate)
+                    '#10b981', // Public Sale (Emerald - Highlighted)
+                    '#f59e0b', // Team (Amber)
+                    '#8b5cf6', // Marketing (Violet)
+                    '#ef4444'  // Liquidity (Red)
+                ],
+                hoverOffset: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
